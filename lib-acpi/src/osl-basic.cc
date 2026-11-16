@@ -21,7 +21,7 @@ __END_DECLS
 #include <sys/time.h>
 
 #include <l4/util/util.h>
-#if defined(ARCH_amd64) || defined(ARCH_x86)
+#if defined(__x86_64__) || defined(__i386__)
 #include <l4/util/port_io.h>
 #endif
 
@@ -158,7 +158,7 @@ AcpiOsGetRootPointer (void)
       return l4re_kip()->acpi_rsdp_addr;
     }
 
-#if defined(ARCH_x86) || defined(ARCH_amd64)
+#if defined(__i386__) || defined(__x86_64__)
   ACPI_PHYSICAL_ADDRESS table_address = 0;
   if (AcpiFindRootPointer(&table_address) == AE_OK)
     {
